@@ -27,7 +27,7 @@ nav button{background:#063946bd;border:1px solid #ffffff80}
 
 .row{gap:clamp(3px,1vw,5px)}
 .row button{border-radius:clamp(8px,2vw,14px);font-size:min(26px,calc(var(--size)*.57))}
-#score:before{content:'₽';content:'●';color:#ffcf49;text-shadow:0 1px 0 #d28113;margin-right:5px}
+
 #score{white-space:nowrap}header{padding-inline:4%;gap:4px}
 #actions{gap:8px}nav button{padding:12px 13px;font-size:15px}
 #hint{background:#ffe293;color:#173e45}
@@ -43,7 +43,7 @@ main[data-view="4"]{background-image:linear-gradient(180deg,#072b435e,transparen
 #pool.choosing button.placed{pointer-events:none;opacity:.36}
 main.bonus article{border:3px solid #ffca56}
 main.bonus label{color:#925311}
-#score:before{content:"🪙"}
+
 
 main{position:relative}
 .controls{position:absolute;top:58px;left:4%;right:4%;display:flex;justify-content:space-between}
@@ -75,6 +75,11 @@ dialog p{font-size:14px;font-weight:500;line-height:1.5}
 h1{font-size:clamp(18px,4.9vw,23px);max-width:94%;text-wrap:balance;min-height:3.6em;align-content:center}
 #clock{margin-bottom:7px}
 @media(max-height:780px){.sea{margin-top:24svh}h1{font-size:18px}#msg{margin:7px auto}#pool{margin-bottom:19px}}
+
+#score:before,#hint.gold:after,#msg.gold:after{content:"";display:inline-block;width:22px;height:22px;flex:none;vertical-align:middle;background:center/contain no-repeat url("data:image/svg+xml;base64,PHN2ZyB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB2aWV3Qm94PSIwIDAgNjQgNjQiPjxkZWZzPgo8bGluZWFyR3JhZGllbnQgaWQ9InJpbSIgeDI9Ii4zOCIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiNmZmZkZGIiLz48c3RvcCBvZmZzZXQ9Ii4zOCIgc3RvcC1jb2xvcj0iI2ZmZWM3OCIvPjxzdG9wIG9mZnNldD0iLjcyIiBzdG9wLWNvbG9yPSIjZmZhNjE3Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZmZlNzYxIi8+PC9saW5lYXJHcmFkaWVudD4KPGxpbmVhckdyYWRpZW50IGlkPSJmYWNlIiB4Mj0iLjI1IiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iI2ZmZGY0MiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2Y2OGEwMCIvPjwvbGluZWFyR3JhZGllbnQ+CjxwYXRoIGlkPSJzdGFyIiBkPSJNMzIgMTEgMzggMjMgNTEgMjUgNDEgMzUgNDQgNDggMzIgNDIgMjAgNDggMjMgMzUgMTMgMjUgMjYgMjNaIi8+CjwvZGVmcz48Y2lyY2xlIGN4PSIzMiIgY3k9IjM0IiByPSIyOSIgZmlsbD0iI2FlNTIwMCIvPjxjaXJjbGUgY3g9IjMyIiBjeT0iMzAiIHI9IjI5IiBmaWxsPSJ1cmwoI3JpbSkiIHN0cm9rZT0iI2NlNzUwNCIgc3Ryb2tlLXdpZHRoPSIxLjUiLz48Y2lyY2xlIGN4PSIzMiIgY3k9IjMwIiByPSIyMyIgZmlsbD0idXJsKCNmYWNlKSIgc3Ryb2tlPSIjZGI3NzAwIiBzdHJva2Utd2lkdGg9IjIuNSIvPjx1c2UgeGxpbms6aHJlZj0iI3N0YXIiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAgMikiIGZpbGw9IiNiYTU4MDAiIHN0cm9rZT0iI2JhNTgwMCIgc3Ryb2tlLXdpZHRoPSIyIi8+PHVzZSB4bGluazpocmVmPSIjc3RhciIgZmlsbD0iI2ZmZjVhMSIgc3Ryb2tlPSIjZmZmYWQ2IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTkgMjFRMTQgOSAyNyA2IiBmaWxsPSJub25lIiBzdHJva2U9IndoaXRlIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS13aWR0aD0iMyIvPjxwYXRoIGZpbGw9IiNmZmYiIGQ9Ik00OSAyTDUxIDEwIDU5IDEyIDUxIDE0IDQ5IDIyIDQ3IDE0IDM5IDEyIDQ3IDEwWiIvPjwvc3ZnPg==");filter:drop-shadow(0 1px 1px #51290055)}
+#score,#msg.gold,#hint.gold{display:inline-flex;align-items:center;justify-content:center;gap:6px}
+#msg.gold{display:flex}
+#hint.gold{padding-block:10px}
 </style>
 <main><header>Буквы на волне<small id="score"></small><button id="gear" aria-label="Настройки"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" aria-hidden="true"><path d="M3 5h3m5 0h10M3 12h10m5 0h3M3 19h4m5 0h9"/><g fill="#ffdb80"><circle cx="8.5" cy="5" r="2.5"/><circle cx="15.5" cy="12" r="2.5"/><circle cx="9.5" cy="19" r="2.5"/></g></svg></button></header><div class="controls"><small id="tokens"></small></div>
 <dialog id="prefs" aria-labelledby="title"><h2 id="title">Настройки</h2>
@@ -114,7 +119,7 @@ const words=`КРОКОДИЛ Кому в реке лучше не верить,
 КЕНГУРУ У кого малыш ездит в кармане без билета?
 ЯБЛОКО Какой фрукт то и дело вспоминают на уроке про Ньютона?
 ГЛАЗ Что закрывают, когда целятся другим?
-КОСТЁР Что в походе кормят ветками до самой ночи?
+КОСТЁР Что разводят в походе, чтобы согреться и приготовить ужин?
 ЩЕНОК Кто ещё не вырос, а уже сгрыз оба тапка?
 ПЕТУХ Кто будит деревню без батареек?
 ЗАЯЦ Кому не нужны лыжи, чтобы петлять по снегу?
@@ -725,8 +730,10 @@ pool.classList.toggle('won',done)
 pool.classList.toggle('choosing',choosing)
 Array.from(slots.children).forEach((b,i)=>b.disabled=!choosing||locked.includes(i))
 
-hint.textContent=choosing?'Отмена':credits?'Открыть букву · ×'+credits:'Открыть букву · 20 🪙'
-msg.textContent=done?(n===499?'Все 500 слов собраны!':'Верно!')+(bonus?' +3 открытия букв':' +5 🪙'):choosing?(credits?'Нажми на клетку, чтобы открыть букву':'Выбери, где открыть букву за 20 монет'):!used.includes(-1)?'Нажми на неверную букву, чтобы убрать её':bonus?'Успей за 45 секунд · Награда — 3 буквы':'За верный ответ +5 🪙'
+hint.classList.toggle('gold',!choosing&&!credits)
+msg.classList.toggle('gold',!bonus&&(done||(!choosing&&used.includes(-1))))
+hint.textContent=choosing?'Отмена':credits?'Открыть букву · ×'+credits:'Открыть букву · 20'
+msg.textContent=done?(n===499?'Все 500 слов собраны!':'Верно!')+(bonus?' +3 открытия букв':' +5'):choosing?(credits?'Нажми на клетку, чтобы открыть букву':'Выбери, где открыть букву за 20 монет'):!used.includes(-1)?'Нажми на неверную букву, чтобы убрать её':bonus?'Успей за 45 секунд · Награда — 3 буквы':'За верный ответ +5'
 next.textContent='Сыграть ещё раз'
 clearTimeout(advanceTimer)
 if(done&&n<words.length-1)advanceTimer=setTimeout(function proceed(){
@@ -737,7 +744,7 @@ if(done&&n<words.length-1)advanceTimer=setTimeout(function proceed(){
 hint.onclick=()=>{
  if(done)return
  if(tick())return
- if(!credits&&coins<20){msg.textContent='Накопи 20 монет · '+coins+' из 20';return}
+ if(!credits&&coins<20){msg.classList.remove('gold');msg.textContent='Накопи 20 монет · '+coins+' из 20';return}
  choosing=!choosing;draw()
 }
 function buy(i){
