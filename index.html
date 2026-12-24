@@ -96,18 +96,20 @@ h1{font-size:clamp(18px,4.9vw,23px);max-width:94%;text-wrap:balance;min-height:3
 #bye h2{margin:0}
 #again{margin-top:10px}
 @media(max-height:600px){#menu{padding-top:13svh}#buttons{gap:9px;margin-top:17px}}
+#resetBox button{justify-content:center}#cancelReset{background:#ffda71}#acceptReset{color:#953620}#buttons [hidden]{display:none!important}
+@media(max-height:790px){#menu{padding-top:24svh;padding-bottom:3svh}#buttons{margin-top:22px;gap:11px}#buttons button{padding-block:11px}}
 </style>
 <main class="lobby" data-view="0">
 <section id="menu">
 <div id="brand">Буквы <em>на волне</em></div>
 <div id="buttons">
 <button id="play"><b id="playText">Играть</b><span id="stage"></span></button>
-<button id="options"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" aria-hidden="true"><path d="M3 7h4m4 0h10M3 17h10m4 0h4M7 5h4v4H7zM13 15h4v4h-4z"/></svg>Настройки</button>
+<button id="restart" hidden>Начать заново</button><button id="options"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" aria-hidden="true"><path d="M3 7h4m4 0h10M3 17h10m4 0h4M7 5h4v4H7zM13 15h4v4h-4z"/></svg>Настройки</button>
 <button id="exitGame"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" aria-hidden="true"><path d="M10 4H4v16h6M9 12h12m-5-5 5 5-5 5"/></svg>Выход</button>
 </div></section>
 <section id="bye" hidden><h2>До встречи!</h2><p>Можно закрыть вкладку.</p><button id="again">В главное меню</button></section>
 <header><button id="home" aria-label="Главное меню"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" aria-hidden="true"><path d="M3 11 12 3l9 8M5 10v10h5v-6h4v6h5V10"/></svg></button><small id="score"></small><button id="gear" aria-label="Настройки"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" aria-hidden="true"><path d="M3 5h3m5 0h10M3 12h10m5 0h3M3 19h4m5 0h9"/><g fill="#ffdb80"><circle cx="8.5" cy="5" r="2.5"/><circle cx="15.5" cy="12" r="2.5"/><circle cx="9.5" cy="19" r="2.5"/></g></svg></button></header><div class="controls"><small id="tokens"></small></div>
-<dialog id="prefs" aria-labelledby="title"><h2 id="title">Настройки</h2>
+<dialog id="resetBox" aria-labelledby="resetTitle"><h2 id="resetTitle">Начать заново?</h2><p>Ты вернёшься на первый уровень. Монеты, подсказки и текущий прогресс будут потеряны.</p><button id="cancelReset" autofocus>Отмена</button><button id="acceptReset">Сбросить и начать</button></dialog><dialog id="prefs" aria-labelledby="title"><h2 id="title">Настройки</h2>
 <button id="music">Музыка</button>
 <p>Чтобы убрать букву, нажми на неё в ответе. Буквы, открытые с подсказкой, останутся на месте.</p>
 <button id="closeSettings">Готово</button></dialog>
@@ -638,7 +640,15 @@ function sound(){
 }
 music.onclick=()=>{enabled=!enabled;started=true;try{localStorage.waveMusic=enabled?'on':'off'}catch{}sound()}
 document.addEventListener('click',e=>{if(e.target!==music){started=true;sound()}})
-document.addEventListener('visibilitychange',()=>{sound();tick()})
+function returnHome(){
+ if(prefs.open)prefs.close()
+ if(el('resetBox').open)el('resetBox').close()
+ if(!inMenu||leaving)menu()
+ started=false;track.pause()
+}
+document.addEventListener('visibilitychange',returnHome)
+window.addEventListener('pagehide',returnHome)
+window.addEventListener('pageshow',e=>{if(e.persisted)returnHome()})
 sound()
 let credits=0,deadline=0,expired=false,bonus=false
 function tick(){
@@ -665,6 +675,13 @@ try{
  let state=JSON.parse(localStorage.getItem(key))
  if(state)({n,coins,locked,finished,credits=0,deadline=0}=state)
 }catch{}
+const draftKey=key+'_draft'
+let draft=null
+try{draft=JSON.parse(localStorage.getItem(draftKey))}catch{}
+function keepDraft(){
+ draft={n,letters,used,locked:[...locked]}
+ try{localStorage.setItem(draftKey,JSON.stringify(draft))}catch{}
+}
 let advanceTimer
 function start(){
  clearTimeout(advanceTimer)
@@ -689,6 +706,8 @@ let part=letters.splice(first,size)
 for(let i=part.length-1;i>0;i--){let j=Math.floor(Math.random()*i);[part[i],part[j]]=[part[j],part[i]]}
 letters.splice(first,0,...part)
 if(letters.join('')===w)letters.push(letters.shift())
+let restore=!loaded&&!finished&&draft?.n===n&&draft.letters?.length===w.length&&draft.used?.length===w.length&&draft.letters.slice().sort().join('')===[...w].sort().join('')&&JSON.stringify(draft.locked)===JSON.stringify(locked)
+if(restore)letters=draft.letters.slice()
 level.textContent=(bonus?'Бонус ':'Уровень ')+(n+1)+' / 500'
 clue.textContent=words[n][1]
 slots.replaceChildren();pool.replaceChildren();pool.classList.remove('won')
@@ -712,6 +731,7 @@ b.onclick=()=>{
 pool.append(b)
 })
 for(let j=0;j<w.length;j++)if(finished||locked.includes(j))used[j]=letters.findIndex((l,i)=>l===w[j]&&!used.includes(i))
+if(restore)used=draft.used.slice()
 draw(false);tick()}
 function answer(){return used.map(i=>letters[i]).join('')}
 function position(moving=false){
@@ -740,6 +760,7 @@ b.setAttribute('aria-label',(p<0?'Добавить ':'Убрать ')+l)
 window.addEventListener('resize',()=>position())
 function draw(moving=true){
 done=answer()===w
+if(!done)keepDraft()
 
 if(done&&!finished){coins+=reward;if(bonus)credits+=3;finished=true;timer.hidden=true;save()}
 el('tokens').textContent='Буквы × '+credits;score.textContent=coins
@@ -792,13 +813,22 @@ const shell=document.querySelector('main')
 function menu(){
  clearTimeout(advanceTimer)
  if(!inMenu&&bonus&&!finished&&!expired&&!tick()){deadline=Date.now()-deadline;save()}
- inMenu=true;leaving=false
+ inMenu=true;leaving=false;choosing=false
  shell.classList.add('lobby')
  el('menu').hidden=false;el('bye').hidden=true
  let stage=Math.min(words.length,n+1+Number(finished))
- el('playText').textContent=finished&&n===499?'Сыграть ещё раз':n||loaded||locked.length||finished?'Продолжить':'Играть'
+ const playing=!!(n||loaded||locked.length||finished||draft?.n===n)
+ el('playText').textContent=finished&&n===499?'Сыграть ещё раз':playing?'Продолжить':'Начать игру'
+ el('restart').hidden=!playing||finished&&n===499
  el('stage').textContent=finished&&n===499?'Пройдено 500 уровней':'Уровень '+stage+' из 500'
  window.scrollTo(0,0)
+}
+el('restart').onclick=()=>el('resetBox').showModal()
+el('cancelReset').onclick=()=>el('resetBox').close()
+el('acceptReset').onclick=()=>{
+ el('resetBox').close()
+ n=coins=credits=deadline=0;locked=[];finished=expired=loaded=false;draft=null
+ save();el('play').click()
 }
 el('home').onclick=menu
 el('options').onclick=()=>prefs.showModal()
