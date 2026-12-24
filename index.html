@@ -80,8 +80,33 @@ h1{font-size:clamp(18px,4.9vw,23px);max-width:94%;text-wrap:balance;min-height:3
 #score,#msg.gold,#hint.gold{display:inline-flex;align-items:center;justify-content:center;gap:6px}
 #msg.gold{display:flex}
 #hint.gold{padding-block:10px}
+
+.lobby>header,.lobby>.controls,.lobby>.sea,main:not(.lobby)>#menu{display:none}
+#home{display:grid;place-items:center;width:42px;height:42px;border-radius:15px;background:#07394ade;border:1px solid #ffffff80;color:white}
+#home svg,#buttons svg{width:23px;margin:0}
+#menu,#bye{color:white;display:flex;align-items:center;flex-direction:column;justify-content:center;min-height:100svh;padding:clamp(145px,32svh,360px) 14px 6svh;background:linear-gradient(transparent 22%,#002f4066 42%,#00384bc7)}
+#brand{font-size:clamp(46px,13vw,74px);font-weight:900;letter-spacing:-.045em;line-height:1;text-shadow:0 4px #075066,0 6px 16px #00283599}
+#brand em{display:block;color:#ffe186;font:italic bold 0.83em Georgia,serif;letter-spacing:-.035em}
+#buttons{display:grid;gap:14px;width:min(80%,290px);margin-top:clamp(24px,6svh,60px)}
+#buttons button,#again{display:flex;align-items:center;justify-content:center;gap:10px;padding:14px 23px;color:white;border-radius:22px;background:#033d50cc;border:1px solid #ffffff75;box-shadow:0 3px 5px #00243242;font-size:18px}
+#buttons #play{background:linear-gradient(#ffed9b,#ffc650);color:#07394a;flex-direction:column;gap:2px;box-shadow:0 5px #c97c21;margin-bottom:4px}
+#play b{font-size:23px}
+#stage{font-size:14px}
+#bye{padding-top:26svh}
+#bye h2{margin:0}
+#again{margin-top:10px}
+@media(max-height:600px){#menu{padding-top:13svh}#buttons{gap:9px;margin-top:17px}}
 </style>
-<main><header>Буквы на волне<small id="score"></small><button id="gear" aria-label="Настройки"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" aria-hidden="true"><path d="M3 5h3m5 0h10M3 12h10m5 0h3M3 19h4m5 0h9"/><g fill="#ffdb80"><circle cx="8.5" cy="5" r="2.5"/><circle cx="15.5" cy="12" r="2.5"/><circle cx="9.5" cy="19" r="2.5"/></g></svg></button></header><div class="controls"><small id="tokens"></small></div>
+<main class="lobby" data-view="0">
+<section id="menu">
+<div id="brand">Буквы <em>на волне</em></div>
+<div id="buttons">
+<button id="play"><b id="playText">Играть</b><span id="stage"></span></button>
+<button id="options"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" aria-hidden="true"><path d="M3 7h4m4 0h10M3 17h10m4 0h4M7 5h4v4H7zM13 15h4v4h-4z"/></svg>Настройки</button>
+<button id="exitGame"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" aria-hidden="true"><path d="M10 4H4v16h6M9 12h12m-5-5 5 5-5 5"/></svg>Выход</button>
+</div></section>
+<section id="bye" hidden><h2>До встречи!</h2><p>Можно закрыть вкладку.</p><button id="again">В главное меню</button></section>
+<header><button id="home" aria-label="Главное меню"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" aria-hidden="true"><path d="M3 11 12 3l9 8M5 10v10h5v-6h4v6h5V10"/></svg></button><small id="score"></small><button id="gear" aria-label="Настройки"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" aria-hidden="true"><path d="M3 5h3m5 0h10M3 12h10m5 0h3M3 19h4m5 0h9"/><g fill="#ffdb80"><circle cx="8.5" cy="5" r="2.5"/><circle cx="15.5" cy="12" r="2.5"/><circle cx="9.5" cy="19" r="2.5"/></g></svg></button></header><div class="controls"><small id="tokens"></small></div>
 <dialog id="prefs" aria-labelledby="title"><h2 id="title">Настройки</h2>
 <button id="music">Музыка</button>
 <p>Чтобы убрать букву, нажми на неё в ответе. Буквы, открытые с подсказкой, останутся на месте.</p>
@@ -133,7 +158,7 @@ const words=`КРОКОДИЛ Кому в реке лучше не верить,
 МОРКОВЬ Что за косу вытаскивают из грядки?
 СЛОН Кто в зоопарке пьёт с помощью собственного носа?
 ВОДА Что течёт из крана, а в морозилке превращается в кубики?
-РОЗА Какой цветок лучше брать за стебель в перчатках?
+РОЗА Её имя носят и цветок с шипами, и рисунок направлений ветра на карте. Что это?
 СНЕГОВИК Кто на всю зиму одолжил у кухни морковку?
 ЗАВАРКА Что остаётся в ситечке, когда чай уже в чашке?
 СТОЛ Что накрывают к приходу гостей и убирают после ужина?
@@ -173,7 +198,7 @@ const words=`КРОКОДИЛ Кому в реке лучше не верить,
 МОРЖ Кто с усами и бивнями загорает на льдине?
 МОРЕ Куда впадают реки и где вода солёная?
 ХОККЕЙ В какой игре шайба иногда летит быстрее автомобиля на трассе?
-ЛАМПА Что на столе помогает дочитать главу, когда все уже спят?
+ЛАМПА В сказке её трут, чтобы вызвать джинна. На столе ей хватает щелчка, чтобы разогнать темноту.
 ЦИРК Где зрители смотрят то на арену, то под купол?
 МАЯК Чей огонь помогает морякам узнать берег в темноте?
 КОНЬ Кто на доске ходит буквой «Г»?
@@ -213,7 +238,7 @@ const words=`КРОКОДИЛ Кому в реке лучше не верить,
 ГИТАРА Что у костра настраивают, пока остальные вспоминают слова песни?
 ОБЛАКО Что сегодня похоже на зайца, а через минуту уже на корабль?
 УДАЧА Что желают поймать за хвост перед трудным экзаменом?
-ЦЫПЛЁНОК Кто пробивает первую стену в жизни изнутри клювом?
+ЦЫПЛЁНОК Выбираясь из первой комнаты, он разбивает стены. Зуб, которым он это делает, вскоре исчезает.
 ИГРА Что начинается с правил и иногда заканчивается ничьей?
 КАБАН Чьи клыки стоит опасаться в лесу, если рядом полосатые поросята?
 ОРЕХ Что прячет ядро за скорлупой?
@@ -253,7 +278,7 @@ const words=`КРОКОДИЛ Кому в реке лучше не верить,
 ТОПОР Острым концом рубит, а обухом стучит
 МУКА Что просеивают в миску перед тем, как замесить тесто?
 ДУХОВКА У этого шкафа дверца со стеклом, а за ней поднимается пирог
-ШЛЕМ Что первым делом застёгивают под подбородком перед поездкой на мотоцикле?
+ШЛЕМ У рыцаря он с забралом, у пилота — со связью. Оба надевают его перед опасной встречей.
 ПОДЪЕЗД У какого входа соседи встречаются с курьерами и почтальоном?
 НОЧЬ В какое время суток вчера незаметно сменяется сегодня?
 КЛЫК Какой зуб особенно заметен у сказочного вампира?
@@ -293,7 +318,7 @@ const words=`КРОКОДИЛ Кому в реке лучше не верить,
 ПЧЕЛА Чей рабочий день проходит между цветами и сотами?
 УКРОП Чьи душистые зонтики прячут в банки с огурцами?
 ЖЁЛУДЬ Что падает с дуба в маленькой шапочке?
-ПИРОГ Под румяной крышкой из теста может ждать и рыба, и вишня
+ПИРОГ Экономисты делят его ради долей, а гости за столом гадают, что скрывает корочка.
 МАЛИНА За какой ягодой в сказках ходят с кузовком, рискуя встретить медведя?
 ФАСОЛЬ В каком стручке созревают пёстрые зёрна, похожие на крошечные почки?
 КАКАО Горячий напиток из тех же бобов, что и шоколад
@@ -333,7 +358,7 @@ const words=`КРОКОДИЛ Кому в реке лучше не верить,
 ВЕТЕР Его не видно на фотографии, но выдают наклонившиеся деревья
 ШТРАФ Что приходит по почте, если камера заметила лишнюю скорость?
 ЯЩЕРИЦА Кто при встрече с врагом может оставить ему только хвост?
-КАКТУС За редкий полив он прощает, за объятия колет
+КАКТУС Мои листья превратились в иглы, а запас воды хранится в стебле. Кто я?
 ВИШНЯ Из пары этих ягод на длинных плодоножках получаются летние серьги
 ТОПОЛЬ Какое дерево каждое лето устраивает снегопад из пуха?
 БЛЮДО Так называют и то, что приготовили, и то, на чём подали
@@ -373,7 +398,7 @@ const words=`КРОКОДИЛ Кому в реке лучше не верить,
 БАЛКОН Куда из комнаты выходят на улицу, оставаясь на седьмом этаже?
 МИНУТА На циферблате она проходит, пока секундная стрелка описывает круг
 БАССЕЙН Где можно проплыть километр, ни разу не удалившись от бортика на пятьдесят метров?
-ГЛОБУС Всю Землю можно повернуть одним пальцем, не вставая из-за парты
+ГЛОБУС Моя ось наклонена, а для кругосветного путешествия хватит одного движения пальца.
 КОШЕЛЁК Что заметно худеет за время отпуска, даже если хозяин поправился?
 ОСЬМИНОГ Кто способен открыть банку щупальцами и скрыться в чернильном облаке?
 ОСТРОВ Чтобы уйти с него пешком, придётся дождаться льда или постройки моста
@@ -413,7 +438,7 @@ const words=`КРОКОДИЛ Кому в реке лучше не верить,
 ФИАЛКА У какой соседки по подоконнику бархатные листья и имя в честь лилового оттенка?
 КЛИНОК Какую часть меча прячут в ножны, оставляя рукоять снаружи?
 МАНДАРИН Какой цитрус выдаёт приближение Нового года одним запахом кожуры?
-ЧЕСНОК У какой головки зубчиков хватает на целую грядку?
+ЧЕСНОК В одной головке целый ряд зубков. Если посадить один из них, к лету вырастет новая головка.
 НОЛЬ Какую цифру выгоднее приписать к единице справа, а не слева?
 КОМПОТ Какой напиток к концу обеда приходится доедать ложкой?
 ЗАРЯ Что окрашивает небо, пока солнце ещё за краем земли?
@@ -453,7 +478,7 @@ const words=`КРОКОДИЛ Кому в реке лучше не верить,
 СТАРТ Какую черту бегун пересекает в тот миг, когда секундомер только включили?
 УЛИЦА Что объединяет дома с чётными номерами и их нечётных соседей напротив?
 ЧЕРЕПАХА Кто в басне обошёл зайца благодаря тому, что не остановился поспать?
-РОМАШКА Каким цветком пользуются вместо гадалки, перебирая белые лепестки?
+РОМАШКА У неё белые лучи и жёлтый круг. Ответ на вопрос о чувствах зависит от того, чётное ли число лучей.
 ГРУША Какой плод в спортзале висит на цепи и терпит удары?
 БЕРЁЗА У какого дерева белая кора и сладковатый весенний сок?
 ПЛАЩ У сыщика он с поднятым воротником, у супергероя развевается за спиной
@@ -493,7 +518,7 @@ const words=`КРОКОДИЛ Кому в реке лучше не верить,
 ОРЁЛ У какой птицы шансы при броске монеты примерно равны шансам решки?
 СЛОВО Что дают без расписки и держат без рук?
 ЛАДЬЯ Какое судно начинает партию в углу и ни разу не ходит по диагонали?
-ГОНКА Что на трассе идёт за секунды, а в технологиях — за первенство?
+ГОНКА На трассе в ней можно отстать на круг. Между державами её ведут, наращивая вооружения.
 ВЕТКА На одной зреют яблоки, по другой ходят поезда
 ОТКЛИК Что ждёт автор объявления, проверяя почту после публикации?
 ПЛОТ Как переправиться на другой берег, если есть брёвна и крепкая верёвка?
@@ -533,7 +558,7 @@ const words=`КРОКОДИЛ Кому в реке лучше не верить,
 ИГЛА У чего есть ушко для нитки и остриё, которое трудно найти в стоге?
 ТОЧКА Что ставят в конце спора и отмечают на карте парой координат?
 ФИШКА Что передвигают по игровому полю и называют отличительной чертой идеи?
-ГРАД От каких небесных гостинцев в разгар лета на капоте остаются вмятины?
+ГРАД Для летнего урожая я беда, а в старинных летописях меня окружают крепостной стеной.
 ДОСКА На одной пишут мелом, на другой режут лук, на третьей ставят мат
 СКИДКА Что получает покупатель, когда старую цену аккуратно зачёркивают?
 СЛЕД Что на мокром песке выдаёт направление прогулки до ближайшей волны?
@@ -573,7 +598,7 @@ const words=`КРОКОДИЛ Кому в реке лучше не верить,
 ШИШКА Что может упасть с сосны на лоб и оставить там свою тёзку?
 ХРУСТАЛЬ Что в серванте узнают по игре граней, а за столом — по долгому звону?
 КАЛИТКА Что открывают рядом с воротами, если приехали без машины?
-ДЯТЕЛ Чей стук по стволу служит и поиском еды, и сообщением для соседей?
+ДЯТЕЛ Мою весеннюю дробь слышно далеко. Инструмент я выбираю по звонкости, а играю на нём клювом.
 ПОЛОТЕНЦЕ Что становится всё мокрее по мере того, как ты становишься суше?
 ЛЕБЕДЬ Кем оказался тот, кого на птичьем дворе считали самым некрасивым утёнком?
 ОСИНА По какому дереву заметно даже то лёгкое движение воздуха, которого не чувствует лицо?
@@ -602,12 +627,13 @@ document.getElementById('closeSettings').onclick=()=>prefs.close()
 
 const el=id=>document.getElementById(id)
 const track=el('track'),music=el('music'),timer=el('clock')
+let inMenu=true,leaving=false,loaded=false
 let enabled=true,started=false
 try{enabled=localStorage.waveMusic!=='off'}catch{}
 function sound(){
  music.textContent='Музыка'
  music.setAttribute('aria-pressed',enabled)
- if(!enabled||document.hidden){track.pause();return}
+ if(leaving||!enabled||document.hidden){track.pause();return}
  if(started&&track.paused){track.volume=.23;track.play().catch(()=>{})}
 }
 music.onclick=()=>{enabled=!enabled;started=true;try{localStorage.waveMusic=enabled?'on':'off'}catch{}sound()}
@@ -616,7 +642,7 @@ document.addEventListener('visibilitychange',()=>{sound();tick()})
 sound()
 let credits=0,deadline=0,expired=false,bonus=false
 function tick(){
- if(!bonus||finished||expired)return expired
+ if(inMenu||!bonus||finished||expired)return expired
  let left=Math.max(0,Math.ceil((deadline-Date.now())/1000))
  timer.textContent='0:'+String(left).padStart(2,'0')
  timer.classList.toggle('urgent',left<=10)
@@ -649,6 +675,7 @@ function start(){
  reward=bonus?0:5
  expired=false
  timer.hidden=!bonus||finished
+ if(bonus&&!finished&&deadline<0){deadline=Date.now()-deadline;save()}
  if(bonus&&!finished&&!deadline){deadline=Date.now()+45000;save()}
  main.classList.toggle('bonus',bonus)
  choosing=false
@@ -737,7 +764,7 @@ msg.textContent=done?(n===499?'Все 500 слов собраны!':'Верно!
 next.textContent='Сыграть ещё раз'
 clearTimeout(advanceTimer)
 if(done&&n<words.length-1)advanceTimer=setTimeout(function proceed(){
- if(document.hidden||prefs.open){advanceTimer=setTimeout(proceed,250);return}
+ if(inMenu||document.hidden||prefs.open){advanceTimer=setTimeout(proceed,250);return}
  advanceLevel()
 },1000)
 }
@@ -761,5 +788,35 @@ function buy(i){
 }
 function advanceLevel(){if(expired){deadline=0;start();return}if(!done)return;deadline=0;n=(n+1)%words.length;locked=[];finished=false;save();start()}
 next.onclick=advanceLevel
-start()
+const shell=document.querySelector('main')
+function menu(){
+ clearTimeout(advanceTimer)
+ if(!inMenu&&bonus&&!finished&&!expired&&!tick()){deadline=Date.now()-deadline;save()}
+ inMenu=true;leaving=false
+ shell.classList.add('lobby')
+ el('menu').hidden=false;el('bye').hidden=true
+ let stage=Math.min(words.length,n+1+Number(finished))
+ el('playText').textContent=finished&&n===499?'Сыграть ещё раз':n||loaded||locked.length||finished?'Продолжить':'Играть'
+ el('stage').textContent=finished&&n===499?'Пройдено 500 уровней':'Уровень '+stage+' из 500'
+ window.scrollTo(0,0)
+}
+el('home').onclick=menu
+el('options').onclick=()=>prefs.showModal()
+el('play').onclick=()=>{
+ inMenu=false;shell.classList.remove('lobby')
+ if(finished)advanceLevel()
+ else if(!loaded)start()
+ else{
+  if(deadline<0){deadline=Date.now()-deadline;save()}
+  if(!expired){draw(false);tick()}else position(false)
+ }
+ loaded=true
+}
+el('exitGame').onclick=()=>{
+ leaving=true;track.pause()
+ if(location.protocol==='file:'&&location.pathname==='/android_asset/index.html'){location.href='volnaslov://exit';return}
+ el('menu').hidden=true;el('bye').hidden=false
+}
+el('again').onclick=menu
+menu()
 </script></html>
